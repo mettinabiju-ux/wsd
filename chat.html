@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Éclat & Co — Cosmetics Store</title>
+  <style>
+    /* === Cherry red & white aesthetic === */
+    :root {
+      --cherry:#e11d48;--cherry-dark:#b4163a;--white:#ffffff;
+      --muted:#f7f2f4;--shadow:0 6px 18px rgba(0,0,0,.06);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial;margin:0;background:#fff;color:#222}
+    header{border-bottom:1px solid #ffecec;background:var(--white);position:sticky;top:0;z-index:30}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:12px;background:var(--cherry);display:grid;place-items:center;color:var(--white);font-weight:700;font-size:20px;box-shadow:var(--shadow)}
+    nav .links{display:flex;gap:12px}
+    nav a{color:#333;text-decoration:none;padding:8px 12px;border-radius:8px}
+    nav a.cta{background:var(--cherry);color:var(--white)}
+    .hero{max-width:1100px;margin:18px auto;padding:28px;border-radius:16px;background:linear-gradient(180deg,var(--white),#fff);
+      display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:center}
+    .hero-left h1{font-size:32px;margin:0 0 8px}
+    .hero-left p{margin:0 0 12px;color:#666}
+    .shop-btn{background:var(--cherry);color:#fff;padding:12px 18px;border:none;border-radius:999px;cursor:pointer}
+    .collections{max-width:1100px;margin:18px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:0 6px}
+    .card{background:#fff;padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+    .doodle{width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,var(--muted),#fff);display:grid;place-items:center}
+    .container{max-width:1100px;margin:18px auto;padding:0 12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .product{background:#fff;padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .product img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    .product h3{font-size:16px;margin:8px 0 4px}
+    .price{font-weight:700;color:var(--cherry)}
+    footer{margin-top:30px;border-top:1px solid #f3e9eb;padding:28px 12px;background:#fff}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">ÉC</div>
+        <div>
+          <div style="font-weight:700">Éclat & Co</div>
+          <div style="font-size:12px;color:#777">Cherry-red beauty & essentials</div>
+        </div>
+      </div>
+      <nav class="links">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" id="loadProducts">Load Products (AJAX)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Glow up with cherry-red vibes 🌸</h1>
+        <p>Shop cruelty-free skincare, haircare, and makeup essentials curated for you.</p>
+        <button class="shop-btn" onclick="loadProducts()">Shop Now</button>
+      </div>
+      <aside>
+        <img src="https://i.pinimg.com/1200x/6c/80/75/6c80758a97d822934cfee7da274d8fd9.jpg" style="width:100%;border-radius:10px" alt="hero" />
+      </aside>
+    </section>
+
+    <section class="collections">
+      <div class="card"><div class="doodle">💄</div><div><h4>Makeup</h4><p>Glam & Everyday</p></div></div>
+      <div class="card"><div class="doodle">🧴</div><div><h4>Skincare</h4><p>Hydrate & Glow</p></div></div>
+      <div class="card"><div class="doodle">💇‍♀️</div><div><h4>Haircare</h4><p>Repair & Shine</p></div></div>
+    </section>
+
+    <section class="container">
+      <h2>Our Products</h2>
+      <div id="productsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div>
+        <div style="font-weight:700">Éclat & Co</div>
+        <div style="font-size:13px;color:#777">Cherry red beauty — cruelty free</div>
+      </div>
+      <div>
+        <input id="newsletterEmail" placeholder="Subscribe for 10% off" />
+        <button onclick="alert('Subscribed!')">Subscribe</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===============================
+    // 💄 AJAX: Fetch Products Dynamically
+    // ===============================
+    function loadProducts() {
+      // 1️⃣ Create XMLHttpRequest object (Open connection)
+      const xhr = new XMLHttpRequest();
+
+      // 2️⃣ Request Initialization: set URL and method
+      xhr.open("GET", "https://mocki.io/v1/1264482b-9186-44b7-9a13-2cbb446067bb", true);
+      // (you can replace this link with your own JSON file hosted online)
+
+      // 3️⃣ Use callback method - onreadystatechange
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) { // 4 means done
+          if (xhr.status === 200) {
+            const data = JSON.parse(xhr.responseText);
+            renderProducts(data);
+          } else {
+            alert("Error loading products!");
+          }
+        }
+      };
+
+      // 4️⃣ Send the request to server
+      xhr.send();
+    }
+
+    // ===============================
+    // Function to render fetched products
+    // ===============================
+    function renderProducts(products) {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = "";
+
+      products.forEach(p => {
+        const el = document.createElement("div");
+        el.className = "product";
+        el.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" />
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="price">₹${p.price}</div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    // auto load on click
+    document.getElementById("loadProducts").addEventListener("click", loadProducts);
+  </script>
+</body>
+</html>
